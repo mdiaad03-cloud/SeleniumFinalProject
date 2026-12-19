@@ -32,7 +32,7 @@ Each team member owns one distinct functional area, works on a dedicated `featur
 
 | # | Team Member | Assigned Page / Functional Area | Target Routes | Test Class (`src/test/java/com/bua/automation`) | Git Feature Branch |
 |---|---|---|---|---|---|
-| 1 | *TBD (Member 1)* | **User Registration (Signup)** | `/login`, `/signup` | `RegistrationTests.java` | `feature/<name>-registration` |
+| 1 | *Mohamed Khaled* | **User Registration (Signup)** | `/login`, `/signup` | `RegistrationTests.java` | `feature/mohamed-khaled-registration` |
 | 2 | **Mohamed Arab Abdelghany** | **User Login & Logout** | `/login` | `LoginTests.java` | `feature/mohamed-arab-login` |
 | 3 | **Mohamed Raafat** | **Products & Search** | `/products`, `/product_details/{id}` | `ProductsTests.java` | `feature/mohamed-raafat-products` |
 | 4 | **Mohamed Abdelrasoul** | **Shopping Cart & Quantity** | `/product_details/{id}`, `/view_cart` | `CartTests.java` | `feature/mohamed-abdelrasoul-cart` |
