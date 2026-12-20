@@ -27,3 +27,16 @@ Expected: A register/login prompt appears for the guest.
 Actual: The register/login prompt appeared. Status: PASS.
 
 Note: Quantity 1 is the site's default. No unverified quantity limits are assumed. 
+
+
+## Test design - EP and BVA
+
+Member: Mohamed Abdalrasoul. Feature: Cart.
+
+- CT-01 (positive): available product and displayed default quantity 1 are the valid representative. A numeric boundary is not established by this value.
+- CT-02 (positive): a nonempty cart is the valid removal class; the resulting empty state is checked. Removing from an already empty cart is not exercised. BVA: N/A for this categorical state.
+- CT-03 (negative access path): a guest attempting checkout is the restricted access class. The signed-in class is not covered by this suite. BVA: N/A for authentication state.
+
+BVA for quantity: N/A to a documented numeric limit in the reviewed evidence. The site's displayed 1 is a default, not a proven minimum. No minimum or maximum is assumed and no invalid quantity class is asserted without a visible rule. If a limit is documented, test below, at and above it against the stated expected behavior.
+
+The PASS results above are from the earlier local cart-only JUnit run: 3 tests, 0 failures, 0 errors. The complete merged team suite and teammate review have not been verified here.
