@@ -68,4 +68,4 @@ public class RegistrationTests {
 		assertFalse(driver.findElement(email).getAttribute("validationMessage").isEmpty());
 	}
 }
-```
+
