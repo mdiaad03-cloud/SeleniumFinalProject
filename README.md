@@ -9,34 +9,35 @@
 
 - **Target Website:** [Automation Exercise](https://automationexercise.com/)
 - **Domain:** Full-featured E-Commerce practice web application designed for UI test automation.
-- **Objective:** Design, implement, execute, and document independent JUnit 5 + Selenium WebDriver automated UI tests covering 5 core functional areas using **Equivalence Partitioning (EP)** and **Boundary Value Analysis (BVA)**.
+- **Objective:** Design, implement, execute, and document an integrated **21-test JUnit 5 + Selenium WebDriver** suite across all 5 core E-Commerce functional areas, applying **Equivalence Partitioning (EP)** and **Boundary Value Analysis (BVA)**.
 
 ---
 
-## 2. Tech Stack & Prerequisites
+## 2. Tech Stack & Test Environment
 
-| Tool / Library | Version / Requirement |
+| Component | Version / Specification |
 |---|---|
-| **Java (JDK)** | Java 17 |
-| **Build Tool** | Apache Maven |
-| **Selenium WebDriver** | `org.seleniumhq.selenium:selenium-java:4.54.0` |
-| **Test Framework** | `org.junit.jupiter:junit-jupiter:5.14.5` |
-| **IDE** | Eclipse IDE for Java Developers |
-| **Browser** | Google Chrome (driver managed automatically by Selenium Manager) |
+| **Programming Language** | Java 17 (OpenJDK Temurin 17.0.17) |
+| **Build & Dependency Manager** | Apache Maven 3.9.9 (`pom.xml`) |
+| **Browser Automation** | `org.seleniumhq.selenium:selenium-java:4.54.0` (Selenium Manager) |
+| **Testing Framework** | `org.junit.jupiter:junit-jupiter:5.14.5` (`@BeforeEach`, `@Test`, `@AfterEach`) |
+| **Test Runner Plugin** | `maven-surefire-plugin:3.5.2` |
+| **IDE** | Eclipse IDE for Java Developers (2026-09) |
+| **Target Browser** | Google Chrome (Desktop Maximized) |
 
 ---
 
-## 3. Team Structure & Feature Allocation
+## 3. Team Structure & Feature Allocation (5 Students — All 5 Modules Integrated)
 
-Each team member owns one distinct functional area, works on a dedicated `feature/<member-name>-<page-name>` branch, and implements **at least 3 independent JUnit 5 test cases** (Positive, Negative, and Boundary where applicable):
+Each of the 5 team members owns one distinct functional area, developed on a dedicated Git branch and merged via Pull Request into `main` (21 total JUnit 5 test cases across the team):
 
-| # | Team Member | Assigned Page / Functional Area | Target Routes | Test Class (`src/test/java/com/bua/automation`) | Git Feature Branch |
-|---|---|---|---|---|---|
-| 1 | *Mohamed Khaled* | **User Registration (Signup)** | `/login`, `/signup` | `RegistrationTests.java` | `feature/mohamed-khaled-registration` |
-| 2 | **Mohamed Arab Abdelghany** | **User Login & Logout** | `/login` | `LoginTests.java` | `feature/mohamed-arab-login` |
-| 3 | **Mohamed Raafat** | **Products & Search** | `/products`, `/product_details/{id}` | `ProductsTests.java` | `feature/mohamed-raafat-products` |
-| 4 | **Mohamed Abdelrasoul** | **Shopping Cart & Quantity** | `/product_details/{id}`, `/view_cart` | `CartTests.java` | `feature/mohamed-abdelrasoul-cart` |
-| 5 | **Mohamed Diaa** | **Checkout & Place Order** | `/view_cart`, `/checkout`, `/payment`, `/payment_done` | `OrderTests.java` | `feature/mohamed-diaa-orders` |
+| # | Team Member | Assigned Functional Area | Target Routes | Test Class (`src/test/java/com/bua/automation`) | Tests | Git Branch & PR |
+|---|---|---|---|---|---|---|
+| 1 | **Mohamed Khaled** | **User Registration (Signup)** | `/login`, `/signup` | `RegistrationTests.java` | 4 | `feature/mohamed-khaled-registration` (PR #6 — Merged) |
+| 2 | **Mohamed Arab Abdelghany** | **User Login & Logout** | `/login`, `/logout` | `LoginTests.java` | 5 | `feature/mohamed-arab-login` (PR #2 — Merged) |
+| 3 | **Mohamed Raafat** | **Products, Search & Review** | `/products`, `/product_details/1` | `ProductsTests.java` | 4 | `feature/mohamed-raafat-products` (PR #5 — Merged) |
+| 4 | **Mohamed Abdelrasoul** | **Shopping Cart & Quantity** | `/product_details/1`, `/view_cart` | `CartTests.java` | 4 | `mohamed-abdalrasoul/cart` (PR #3 & #4 — Merged) |
+| 5 | **Mohamed Diaa** | **Checkout & Place Order** | `/view_cart`, `/checkout`, `/payment` | `OrderTests.java` | 4 | `feature/mohamed-diaa-orders` (PR #1 — Merged) |
 
 ---
 
@@ -46,14 +47,22 @@ Each team member owns one distinct functional area, works on a dedicated `featur
 SeleniumFinalProject/
 ├── pom.xml
 ├── README.md
+├── BUA_Selenium_Final_Project_Report.pdf
+├── CartTestReport.md
+├── OrderTestReport.md
+├── docs/
+│   ├── BUA_Selenium_Final_Project_Report.pdf
+│   ├── BUA_Selenium_Automation_Presentation.pptx
+│   ├── BUA_Selenium_Automation_Presentation.html
+│   ├── PRESENTATION_SPEAKER_GUIDE.md
+│   └── evidence/
 └── src/
-    ├── main/java/com/bua/automation/
     └── test/java/com/bua/automation/
-        ├── RegistrationTests.java
-        ├── LoginTests.java
-        ├── ProductsTests.java
-        ├── CartTests.java
-        └── OrderTests.java
+        ├── RegistrationTests.java  # User Registration (4 tests) - Mohamed Khaled
+        ├── LoginTests.java         # User Login & Logout (5 tests) - Mohamed Arab Abdelghany
+        ├── ProductsTests.java      # Products, Search & Review (4 tests) - Mohamed Raafat
+        ├── CartTests.java          # Shopping Cart & Quantity BVA (4 tests) - Mohamed Abdelrasoul
+        └── OrderTests.java         # Checkout & Place Order (4 tests) - Mohamed Diaa
 ```
 
 ---
@@ -65,52 +74,33 @@ SeleniumFinalProject/
    git clone https://github.com/mdiaad03-cloud/SeleniumFinalProject.git
    cd SeleniumFinalProject
    ```
-2. **Import into Eclipse:**
-   - Open **Eclipse IDE** (ensure **JDK 17** is configured under `Window -> Preferences -> Java -> Installed JREs`).
+2. **Import into Eclipse IDE:**
+   - Ensure **JDK 17** is configured under `Window -> Preferences -> Java -> Installed JREs`.
    - Go to `File -> Import... -> Maven -> Existing Maven Projects -> Next`.
-   - Click **Browse**, select the cloned `SeleniumFinalProject` folder, keep `pom.xml` checked, and click **Finish**.
-   - Right-click the project -> `Maven -> Update Project... -> OK` to ensure all dependencies are downloaded.
+   - Select the `SeleniumFinalProject` directory, keep `pom.xml` checked, and click **Finish**.
+   - Right-click the project -> `Maven -> Update Project... -> OK`.
+3. **Note on `LoginTests.java` Credentials Policy:**
+   - Per Responsible Testing Rules (never committing credentials to Git), `LoginTests.java` intentionally leaves `String password = "";` blank in version control.
+   - Before running `validLoginTest` and `logoutTest` during live lab demonstration, enter the disposable demo-account password locally in Eclipse without committing it.
 
 ---
 
 ## 6. How to Run the Tests
 
-### Option A — From Eclipse IDE (Recommended for Lab Presentation)
-1. In **Project Explorer**, expand `src/test/java` -> `com.bua.automation`.
-2. Right-click an individual test class (e.g., `OrderTests.java`) or right-click the whole `com.bua.automation` package to run the integrated suite.
-3. Choose `Run As -> JUnit Test`.
-4. View passed (green) and failed (red) assertions in the **JUnit View**.
+### Option A — Eclipse IDE (Recommended for Live Lab Demonstration)
+1. Expand `src/test/java` -> `com.bua.automation` in **Package Explorer**.
+2. Right-click `com.bua.automation` (to run the full 21-test integrated suite) or right-click any individual `*Tests.java` class.
+3. Choose `Run As -> JUnit Test` and inspect results in the **JUnit View**.
 
-### Option B — From Terminal (Maven CLI)
+### Option B — Maven CLI
 ```bash
-# Run the complete test suite
+# Run the complete integrated 5-class suite (21 JUnit 5 tests)
 mvn test
 
-# Run a single member's test class
+# Run an individual member's test class
+mvn test -Dtest=RegistrationTests
+mvn test -Dtest=LoginTests
+mvn test -Dtest=ProductsTests
+mvn test -Dtest=CartTests
 mvn test -Dtest=OrderTests
 ```
-
----
-
-## 7. Required Team GitHub Workflow & Testing Rules
-
-> **Important:** Do **NOT** push directly to `main`. Every member must work on their own feature branch and merge via a reviewed Pull Request.
-
-1. **Sync `main` and create your feature branch:**
-   ```bash
-   git checkout main
-   git pull origin main
-   git checkout -b feature/yourname-pagename
-   ```
-2. **Implement your test class under `src/test/java/com/bua/automation/`:**
-   - Use JUnit 5 lifecycle annotations (`@BeforeEach`, `@Test`, `@AfterEach`).
-   - Use **Explicit Waits** (`WebDriverWait` + `ExpectedConditions`) — avoid `Thread.sleep()`.
-   - Ensure every test is **independent** and closes the browser (`driver.quit()`) in `@AfterEach`.
-   - Use only **dummy/test data** (never enter real personal data, passwords, or payment details).
-3. **Commit, Push, and Open a Pull Request:**
-   ```bash
-   git add src/test/java/com/bua/automation/YourPageTests.java
-   git commit -m "Add JUnit 5 Selenium tests for <your-page>"
-   git push -u origin feature/yourname-pagename
-   ```
-4. Open a **Pull Request (PR)** into `main` on GitHub, ask a teammate to review and approve it, then merge.
